@@ -1,0 +1,18 @@
+{% extends 'reminders/base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-white fw-semibold">{{ task.title }}</div>
+    <div class="card-body">
+        <p><strong>Due:</strong> {{ task.due_date }}</p>
+        <p><strong>Remind Before:</strong> {{ task.remind_before }} minutes</p>
+        <p><strong>Description:</strong> {{ task.description|default:"No description" }}</p>
+        <p><strong>Reminded:</strong> {% if task.reminded %}Yes{% else %}No{% endif %}</p>
+        <p><strong>Notified:</strong> {% if task.notified %}Yes{% else %}No{% endif %}</p>
+        <div class="mt-3">
+            <a href="{% url 'reminders:edit_task' task.id %}" class="btn btn-outline-primary">Edit</a>
+            <a href="{% url 'reminders:delete_task' task.id %}" class="btn btn-outline-danger">Delete</a>
+            <a href="{% url 'reminders:task_list' %}" class="btn btn-outline-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
